@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarun Vardhan Reesu — Senior Frontend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090909;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --card: #141414;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --muted: #7a7772;
+    --accent: #e8d5b0;
+    --accent2: #c8a96e;
+    --green: #4ade80;
+    --tag-bg: rgba(232,213,176,0.08);
+    --tag-border: rgba(232,213,176,0.18);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--accent); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(232,213,176,0.4); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, width 0.25s, height 0.25s;
+  }
+  body:has(a:hover) .cursor { width: 16px; height: 16px; }
+  body:has(a:hover) .cursor-ring { width: 52px; height: 52px; border-color: var(--accent2); }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(9,9,9,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--accent); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 12px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-status {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--muted);
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(74,222,128,0.4); }
+    50% { opacity: 0.8; box-shadow: 0 0 0 5px rgba(74,222,128,0); }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,213,176,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,213,176,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 80%, black 30%, transparent 100%);
+  }
+  .hero-year {
+    position: absolute; top: 120px; right: 60px;
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .hero-intro {
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-intro::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--accent2);
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(232,213,176,0.3);
+  }
+  .hero-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 36px);
+    color: var(--accent);
+    margin-bottom: 40px;
+  }
+  .hero-bottom {
+    display: flex; justify-content: space-between;
+    align-items: flex-end;
+  }
+  .hero-desc {
+    max-width: 420px;
+    font-size: 13px; color: var(--muted); line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent2);
+    color: #0a0a0a;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; font-weight: 400;
+    text-decoration: none; border: none; cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    padding: 13px 28px;
+    border: 1px solid var(--border-hover);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* SECTIONS SHARED */
+  section { position: relative; z-index: 1; }
+  .section-inner { padding: 120px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: attr(data-num);
+    font-family: 'DM Mono', monospace;
+    color: var(--accent2); font-size: 10px;
+  }
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700; line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 64px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-text p {
+    font-size: 15px; line-height: 1.9;
+    color: rgba(240,237,232,0.7);
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--accent); font-weight: 400; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .stat-box {
+    background: var(--card);
+    padding: 32px; transition: background 0.2s;
+  }
+  .stat-box:hover { background: var(--bg3); }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 48px; font-weight: 800;
+    color: var(--accent);
+    line-height: 1; margin-bottom: 6px;
+    letter-spacing: -0.04em;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* SKILLS */
+  .skills-bg { background: var(--bg2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-group {
+    background: var(--card);
+    padding: 40px 36px;
+    transition: background 0.2s;
+  }
+  .skill-group:hover { background: var(--bg3); }
+  .skill-cat {
+    font-size: 10px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 20px;
+  }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 600;
+    margin-bottom: 16px; color: var(--text);
+  }
+  .skill-items {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 16px;
+  }
+  .skill-tag {
+    font-size: 11px; padding: 4px 10px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .skill-bar-wrap { margin-top: 20px; }
+  .skill-bar-row {
+    display: flex; justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .skill-bar-label { font-size: 11px; color: var(--muted); }
+  .skill-bar-pct { font-size: 11px; color: var(--accent2); }
+  .skill-bar {
+    height: 2px; background: rgba(255,255,255,0.06);
+    margin-bottom: 12px; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transform-origin: left;
+    animation: barGrow 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+    transform: scaleX(0);
+  }
+  @keyframes barGrow { to { transform: scaleX(1); } }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px;
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--border); }
+  .exp-left {}
+  .exp-period {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.06em; margin-bottom: 8px;
+  }
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--accent); margin-bottom: 4px;
+  }
+  .exp-location { font-size: 11px; color: var(--muted); }
+  .exp-right {}
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px; font-weight: 700;
+    margin-bottom: 20px; line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .exp-desc { font-size: 13px; color: rgba(240,237,232,0.6); line-height: 1.85; margin-bottom: 24px; }
+  .exp-achievements {
+    display: flex; flex-direction: column; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .exp-ach {
+    display: flex; gap: 12px; align-items: flex-start;
+    font-size: 12px; color: rgba(240,237,232,0.7);
+    line-height: 1.6;
+  }
+  .exp-ach::before {
+    content: '→';
+    color: var(--accent2); flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .exp-tag {
+    font-size: 10px; padding: 3px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted); letter-spacing: 0.06em;
+  }
+
+  /* PROJECTS */
+  .projects-bg { background: var(--bg2); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .project-card {
+    background: var(--card);
+    padding: 48px 44px;
+    position: relative; overflow: hidden;
+    transition: background 0.25s;
+    text-decoration: none; color: inherit;
+    display: block;
+  }
+  .project-card:hover { background: #1c1c1c; }
+  .project-card::after {
+    content: '↗';
+    position: absolute; top: 40px; right: 44px;
+    font-size: 20px; color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+  }
+  .project-card:hover::after { transform: translate(4px,-4px); color: var(--accent); }
+  .project-num {
+    font-size: 10px; letter-spacing: 0.14em;
+    color: var(--accent2); margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 700;
+    margin-bottom: 16px; line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .project-desc { font-size: 12px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tech {
+    font-size: 10px; padding: 3px 8px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: var(--accent);
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; padding: 64px;
+  }
+  .project-card.featured .project-name { font-size: 40px; }
+  .project-card.featured::after { top: 60px; right: 60px; }
+  .project-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .metric-box {
+    background: var(--bg3); padding: 20px 24px;
+  }
+  .metric-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--accent); letter-spacing: -0.03em;
+  }
+  .metric-key { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .contact-left {}
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+  }
+  .contact-heading em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .contact-tagline { font-size: 13px; color: var(--muted); line-height: 1.8; max-width: 380px; }
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+    transition: padding-left 0.2s;
+  }
+  .contact-link:first-child { border-top: 1px solid var(--border); }
+  .contact-link:hover { padding-left: 12px; }
+  .contact-link-label { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600; }
+  .contact-link-val { font-size: 12px; color: var(--muted); }
+  .contact-link-arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+  .contact-link:hover .contact-link-arrow { transform: translate(6px, -6px); color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-left { font-size: 12px; color: var(--muted); }
+  .footer-right { font-size: 11px; color: rgba(122,119,114,0.5); }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 18px 0; background: var(--bg);
+  }
+  .marquee-track {
+    display: flex; gap: 64px; width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-item {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--muted); white-space: nowrap;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .marquee-item::after { content: '✦'; color: var(--accent2); font-size: 10px; }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 60px; }
+    .section-inner { padding: 80px 24px; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: 1; grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 20px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">TVR</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    Available for opportunities
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-year">Hyderabad, India — 2026</div>
+  <div class="hero-intro">Senior Frontend Engineer</div>
+  <h1 class="hero-name">
+    Tarun<br>
+    <span>Vardhan</span><br>
+    Reesu
+  </h1>
+  <p class="hero-title">React · Next.js · Performance Engineering</p>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Building enterprise-grade frontend systems for 4.6+ years.
+      I architect React applications that are fast, scalable, and maintainable —
+      with a focus on performance optimization and clean state management.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-ghost">View work</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">React.js</span>
+    <span class="marquee-item">Next.js SSR/SSG</span>
+    <span class="marquee-item">Redux Saga</span>
+    <span class="marquee-item">JavaScript</span>
+    <span class="marquee-item">Material UI</span>
+    <span class="marquee-item">Django REST</span>
+    <span class="marquee-item">Jest & RTL</span>
+    <span class="marquee-item">PL/SQL</span>
+    <span class="marquee-item">Performance Optimization</span>
+    <span class="marquee-item">React.js</span>
+    <span class="marquee-item">Next.js SSR/SSG</span>
+    <span class="marquee-item">Redux Saga</span>
+    <span class="marquee-item">JavaScript</span>
+    <span class="marquee-item">Material UI</span>
+    <span class="marquee-item">Django REST</span>
+    <span class="marquee-item">Jest & RTL</span>
+    <span class="marquee-item">PL/SQL</span>
+    <span class="marquee-item">Performance Optimization</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label" data-num="01">About</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          I'm a <strong>Senior Frontend Engineer</strong> based in Hyderabad, India, with 4.6+ years of experience
+          shipping production-grade web applications for enterprise clients. Currently at <strong>Proxima360</strong>,
+          where I architect and own the frontend of mission-critical allocation and financial systems.
+        </p>
+        <p>
+          My work lives at the intersection of <strong>engineering quality and user experience</strong> —
+          building reusable component libraries, optimising bundle sizes, and designing scalable state
+          management patterns that teams can grow with. I've improved app load times by <strong>35%</strong>
+          and reduced production defects by <strong>30%</strong> through rigorous testing practices.
+        </p>
+        <p>
+          Beyond frontend, I bring solid experience with <strong>Django REST</strong> for API design and
+          deep SQL expertise — giving me the full-stack context to make better architectural decisions.
+        </p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-box">
+          <div class="stat-num">4.6<span style="font-size:24px;color:var(--muted)">yrs</span></div>
+          <div class="stat-label">Professional Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">40<span style="font-size:24px;color:var(--muted)">+</span></div>
+          <div class="stat-label">Reusable Components Built</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">50<span style="font-size:24px;color:var(--muted)">+</span></div>
+          <div class="stat-label">REST APIs Integrated</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">35<span style="font-size:24px;color:var(--muted)">%</span></div>
+          <div class="stat-label">Load Time Improvement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="section-inner">
+    <div class="section-label" data-num="02">Expertise</div>
+    <h2 class="section-heading reveal">Technical<br>Stack</h2>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-cat">Core Frontend</div>
+        <div class="skill-name">React Ecosystem</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-row"><span class="skill-bar-label">React.js / Hooks</span><span class="skill-bar-pct">95%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Next.js SSR/SSG</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:90%;animation-delay:0.1s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Redux / Redux-Saga</span><span class="skill-bar-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:92%;animation-delay:0.2s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">JavaScript</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%;animation-delay:0.3s"></div></div>
+        </div>
+        <div class="skill-items">
+          <span class="skill-tag">ES6+</span>
+          <span class="skill-tag">JSX</span>
+          <span class="skill-tag">Context API</span>
+          <span class="skill-tag">React Query</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.1s">
+        <div class="skill-cat">UI & Styling</div>
+        <div class="skill-name">Interface Layer</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-row"><span class="skill-bar-label">Material UI (MUI)</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">CSS3 / HTML5</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:88%;animation-delay:0.1s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Responsive Design</span><span class="skill-bar-pct">92%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:92%;animation-delay:0.2s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Performance Optim.</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:88%;animation-delay:0.3s"></div></div>
+        </div>
+        <div class="skill-items">
+          <span class="skill-tag">Lazy Loading</span>
+          <span class="skill-tag">Code Splitting</span>
+          <span class="skill-tag">Memoization</span>
+          <span class="skill-tag">Webpack</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" style="transition-delay:0.2s">
+        <div class="skill-cat">Testing & Quality</div>
+        <div class="skill-name">Reliability</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-row"><span class="skill-bar-label">Jest</span><span class="skill-bar-pct">82%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">React Testing Library</span><span class="skill-bar-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:80%;animation-delay:0.1s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Django REST</span><span class="skill-bar-pct">78%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:78%;animation-delay:0.2s"></div></div>
+          <div class="skill-bar-row"><span class="skill-bar-label">Oracle SQL / PL/SQL</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar"><div class="skill-bar-fill" style="width:85%;animation-delay:0.3s"></div></div>
+        </div>
+        <div class="skill-items">
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">MySQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label" data-num="03">Experience</div>
+    <h2 class="section-heading reveal">Where I've<br>Worked</h2>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-left">
+          <div class="exp-period">Oct 2021 — Present</div>
+          <div class="exp-company">Proxima360</div>
+          <div class="exp-location">Hyderabad, India</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Senior Frontend<br>Engineer</div>
+          <p class="exp-desc">
+            Led frontend architecture for enterprise-scale allocation and financial systems.
+            Sole frontend owner across two major product tracks — RMS Allocation &amp; Stock Ledger Management,
+            and the ANF EMPS financial processing system.
+          </p>
+          <div class="exp-achievements">
+            <div class="exp-ach">Architected 40+ reusable React components, reducing feature delivery time by 30% and enabling consistent design across the application</div>
+            <div class="exp-ach">Implemented lazy loading, dynamic imports, and rendering optimisations — improved application load time by 30–35%</div>
+            <div class="exp-ach">Designed global Redux + Redux-Saga state management, cutting redundant API calls by 25%</div>
+            <div class="exp-ach">Integrated 50+ RESTful APIs enabling real-time data updates across financial dashboards</div>
+            <div class="exp-ach">Grew unit test coverage to 65% with Jest and RTL, reducing production UI defects by 30%</div>
+            <div class="exp-ach">Optimised Oracle SQL queries supporting reporting — reduced execution time from 8s to under 2s</div>
+            <div class="exp-ach">Designed PL/SQL packages for high-volume JSON payload processing, automating batch workflows and cutting manual effort by 40%</div>
+          </div>
+          <div class="exp-tags">
+            <span class="exp-tag">React.js</span>
+            <span class="exp-tag">Next.js</span>
+            <span class="exp-tag">Redux Saga</span>
+            <span class="exp-tag">JavaScript</span>
+            <span class="exp-tag">Material UI</span>
+            <span class="exp-tag">Django</span>
+            <span class="exp-tag">PL/SQL</span>
+            <span class="exp-tag">Oracle SQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-bg">
+  <div class="section-inner">
+    <div class="section-label" data-num="04">Projects</div>
+    <h2 class="section-heading reveal">Selected<br>Work</h2>
+    <div class="projects-grid">
+      <!-- Featured -->
+      <a href="https://github.com/RTarunvardhan" target="_blank" class="project-card featured reveal">
+        <div>
+          <div class="project-num">001 — Featured Project</div>
+          <div class="project-name">RMS Allocation &<br>Stock Ledger System</div>
+          <p class="project-desc">
+            Enterprise-grade web application for allocation workflows and financial data processing.
+            Architected from scratch — modular React components, complex Redux state trees, real-time
+            financial data via 50+ API integrations, and comprehensive Jest test coverage.
+          </p>
+          <div class="project-stack">
+            <span class="project-tech">React.js</span>
+            <span class="project-tech">Next.js</span>
+            <span class="project-tech">Redux Saga</span>
+            <span class="project-tech">Material UI</span>
+            <span class="project-tech">Django REST</span>
+            <span class="project-tech">Oracle SQL</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metrics">
+            <div class="metric-box">
+              <div class="metric-val">35%</div>
+              <div class="metric-key">Load Time Reduction</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">40+</div>
+              <div class="metric-key">Components Built</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">25%</div>
+              <div class="metric-key">API Calls Reduced</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">65%</div>
+              <div class="metric-key">Test Coverage</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/RTarunvardhan" target="_blank" class="project-card reveal" style="transition-delay:0.1s">
+        <div class="project-num">002 — Dashboard</div>
+        <div class="project-name">Next.js Analytics Dashboard</div>
+        <p class="project-desc">
+          Scalable dashboard with modular component architecture. Custom table structures,
+          real-time chart components, and optimised render performance.
+          Focused on clean architecture, reusability, and maintainability.
+        </p>
+        <div class="project-stack">
+          <span class="project-tech">Next.js</span>
+          <span class="project-tech">JavaScript</span>
+          <span class="project-tech">Charts</span>
+          <span class="project-tech">Custom Tables</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/RTarunvardhan" target="_blank" class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-num">003 — App</div>
+        <div class="project-name">World Tour Web App</div>
+        <p class="project-desc">
+          Travel web application built with Next.js and TypeScript. Dynamic routing,
+          fully responsive UI, and type-safe data models. Emphasis on performance
+          optimisation and scalable architecture patterns.
+        </p>
+        <div class="project-stack">
+          <span class="project-tech">Next.js</span>
+          <span class="project-tech">TypeScript</span>
+          <span class="project-tech">Dynamic Routing</span>
+          <span class="project-tech">Responsive UI</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" data-num="05">Contact</div>
+    <div class="contact-wrap">
+      <div class="contact-left reveal">
+        <h2 class="contact-heading">
+          Let's build<br>
+          <em>something</em><br>
+          great.
+        </h2>
+        <p class="contact-tagline">
+          Open to senior frontend and SDE-2 opportunities across Hyderabad, Bangalore,
+          or remote. I bring architectural thinking, strong delivery track record,
+          and 4.6 years of production experience.
+        </p>
+      </div>
+      <div class="contact-links reveal" style="transition-delay:0.15s">
+        <a href="mailto:reesutarun5@gmail.com" class="contact-link">
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-val">reesutarun5@gmail.com</div>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://www.linkedin.com/in/tarunvardhanreesu/" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-val">linkedin.com/in/tarunvardhanreesu</div>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="https://github.com/RTarunvardhan" target="_blank" class="contact-link">
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-val">github.com/RTarunvardhan</div>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+        <a href="tel:+918125540150" class="contact-link">
+          <div>
+            <div class="contact-link-label">Phone</div>
+            <div class="contact-link-val">+91 8125540150</div>
+          </div>
+          <span class="contact-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2026 Tarun Vardhan Reesu — Senior Frontend Engineer, Hyderabad</div>
+  <div class="footer-right">React · Next.js · JavaScript · Redux</div>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animate() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animate);
+})();
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// Skill bar animation on intersect
+const bars = document.querySelectorAll('.skill-bar-fill');
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.3 });
+bars.forEach(bar => {
+  bar.style.animationPlayState = 'paused';
+  barObserver.observe(bar);
+});
+
+// Active nav on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  sections.forEach(sec => {
+    if (scrollY >= sec.offsetTop - 100) {
+      navLinks.forEach(l => l.style.color = '');
+      const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+      if (link) link.style.color = 'var(--accent)';
+    }
+  });
+});
+</script>
+</body>
+</html>
